@@ -1,0 +1,530 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+    /* Colors - Shiny Glossy Black & Gold Theme */
+    --bg-primary: #000000;
+    /* Pure Black */
+    --bg-secondary: #0a0a0a;
+    /* Almost Black */
+    --bg-accent: #111111;
+    /* Dark Grey for subtle contrast */
+
+    --text-primary: #ffffff;
+    /* Crisp White */
+    --text-secondary: #e0e0e0;
+    /* Off-white for readability */
+    --text-light: #b0b0b0;
+
+    --accent-color: #D4AF37;
+    /* Metallic Gold */
+    --accent-hover: #F2C94C;
+    /* Brighter Gold */
+    --accent-light: rgba(212, 175, 55, 0.1);
+
+    --gold: #FFD700;
+    /* Bright Yellow Gold for highlights */
+
+    --border-color: #333333;
+    /* Dark Grey */
+    --border-gold: linear-gradient(135deg, #D4AF37 0%, #F2C94C 100%);
+    /* Gold Border Gradient */
+
+    /* Gold Glitter Effect */
+    --gold-glitter: linear-gradient(45deg,
+            #BF953F,
+            #FCF6BA,
+            #B38728,
+            #FBF5B7,
+            #AA771C);
+
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 5rem;
+    --spacing-xl: 8rem;
+
+    /* Shadows - Glossy & Glowing */
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.7);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.8), 0 0 15px rgba(212, 175, 55, 0.1);
+    /* Subtle Gold Glow */
+    --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 30px rgba(212, 175, 55, 0.2);
+    /* Stronger Gold Glow */
+    --glow: 0 0 20px rgba(255, 255, 255, 0.1);
+
+    /* Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 1rem;
+    --radius-full: 9999px;
+
+    /* Transitions */
+    --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-secondary);
+    background-color: var(--bg-primary);
+    line-height: 1.5;
+    overflow-x: hidden;
+    font-size: 18px;
+    /* Base size increase */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    /* Extra bold */
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    /* Tight tracking for impact */
+}
+
+p {
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+a {
+    text-decoration: none;
+    color: var(--accent-color);
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- Utilities --- */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.section-padding {
+    padding: var(--spacing-xl) 0;
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Components --- */
+.btn {
+    display: inline-block;
+    padding: 1.25rem 3rem;
+    /* Bigger button */
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--bg-primary);
+    background: linear-gradient(135deg, #D4AF37 0%, #F2C94C 100%);
+    /* Gold Gradient */
+    color: #000;
+    /* Black text on Gold */
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+    /* Gold shadow */
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-family: 'Outfit', sans-serif;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.5);
+    filter: brightness(1.1);
+}
+
+.btn-secondary {
+    background-color: white;
+    color: var(--accent-color);
+    border: 3px solid var(--accent-color);
+    /* Thicker border */
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-light);
+    color: var(--accent-hover);
+}
+
+.card {
+    background: rgba(20, 20, 20, 0.6);
+    /* Semi-transparent black */
+    backdrop-filter: blur(12px);
+    /* Glossy Glass Effect */
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Subtle white border for gloss */
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--accent-color);
+    background: rgba(30, 30, 30, 0.8);
+}
+
+.checkmark-list li {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    /* Bolder list items */
+    font-size: 1.1rem;
+}
+
+.checkmark-list li::before {
+    content: '\f00c';
+    /* FontAwesome Check */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+}
+
+/* --- Section Specifics --- */
+
+/* Hero Section */
+.hero {
+    min-height: 95vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(circle at top center, #2a2a2a 0%, #000000 70%);
+    /* Shiny Top Lighting */
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+}
+
+.hero-content {
+    max-width: 900px;
+    /* Wider for bigger text */
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 5rem;
+    /* Massive Heading */
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    line-height: 1.05;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    /* Subtle pop */
+}
+
+.hero p.subheadline {
+    font-size: 1.8rem;
+    /* Bigger subhead */
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    font-weight: 400;
+    line-height: 1.4;
+    max-width: 800px;
+    /* prevent too wide */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Form Styling */
+.optin-form {
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    max-width: 700px;
+    margin: 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.form-control {
+    width: 100%;
+    padding: 1.25rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1.2rem;
+    transition: var(--transition);
+    background-color: var(--bg-secondary);
+    font-family: 'Outfit', sans-serif;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    /* Golden Glow */
+    background-color: black;
+    color: white;
+}
+
+/* Gap Section */
+.gap-section {
+    background-color: var(--bg-primary);
+}
+
+.gap-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.gap-content h3 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+.gap-highlight {
+    font-size: 1.8rem;
+    /* Much bigger */
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+}
+
+/* What You'll Learn */
+.features-section {
+    background-color: var(--bg-secondary);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+    margin-top: 4rem;
+}
+
+.feature-box {
+    background: linear-gradient(145deg, #0a0a0a, #141414);
+    /* Subtle shiny gradient */
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.feature-box:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+    border-top: 1px solid var(--accent-color);
+    /* Top light hit */
+}
+
+/* Who This Is For */
+.audience-section {
+    background-color: var(--bg-primary);
+}
+
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.audience-card {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+}
+
+.audience-card:hover {
+    border-color: var(--accent-color);
+    background: linear-gradient(to bottom, #1a1a1a, #000);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+    transform: translateY(-5px);
+}
+
+.audience-icon {
+    font-size: 3rem;
+    /* Bigger icon */
+    margin-bottom: 1.5rem;
+    color: var(--accent-color);
+}
+
+.audience-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Authority Section */
+.authority-section {
+    background-color: #0a192f;
+    /* Almost black for contrast, still clean */
+    color: white;
+}
+
+.authority-section h2 {
+    color: white;
+    font-size: 3.5rem;
+}
+
+.authority-section p {
+    color: var(--text-secondary);
+    font-size: 1.35rem;
+    line-height: 1.8;
+}
+
+.authority-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4rem;
+}
+
+.authority-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--bg-primary);
+    padding: 3rem 0;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+}
+
+.micro-commitment {
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .hero p.subheadline {
+        font-size: 1.4rem;
+    }
+
+    .section-padding {
+        padding: 4rem 0;
+    }
+
+    .authority-content {
+        flex-direction: column;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-bottom: 5rem;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        width: 100%;
+    }
+}
+
+/* --- Gold Glitter Animation --- */
+@keyframes glitter {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.gold-text-glitter {
+    background: linear-gradient(to right,
+            #BF953F 20%,
+            #FCF6BA 40%,
+            #B38728 60%,
+            #FBF5B7 80%,
+            #AA771C 100%);
+    background-size: 200% auto;
+    color: #D4AF37;
+    /* Fallback */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glitter 4s linear infinite;
+    font-weight: 800;
+    /* Ensure it's bold enough to show the effect */
+    text-shadow: 0px 0px 3px rgba(255, 215, 0, 0.3);
+    /* Subtle glow */
+}
